@@ -1,0 +1,19 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Secrets / local config — never commit API keys or env files
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Logs / temp
+*.log
+tmp/

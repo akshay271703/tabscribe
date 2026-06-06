@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "TabScribe — Tab Audio Transcriber",
+  "version": "0.1.0",
+  "description": "Transcribe the audio of any Chrome tab to text in real time. Listens to tab audio only — never your microphone.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "storage", "tabs"],
+  "host_permissions": ["https://api.openai.com/*", "https://api.anthropic.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabScribe"
+  },
+  "options_page": "options.html"
+}

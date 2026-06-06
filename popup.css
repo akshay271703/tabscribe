@@ -1,0 +1,208 @@
+:root {
+  --bg: #1b1d22;
+  --card: #23262d;
+  --box: #1e2127;
+  --text: #e9eaec;
+  --muted: #9aa1ab;
+  --accent: #5b8cff;
+  --accent-hover: #6f9bff;
+  --danger: #e5534b;
+  --border: #343842;
+  --radius: 9px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 420px;
+  margin: 0;
+  padding: 14px;
+  font: 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* --- header --- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+/* --- buttons --- */
+button {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #2c3038;
+  color: var(--text);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, opacity 0.12s;
+}
+button:hover:not(:disabled) { border-color: #4a4f5a; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-lg { padding: 8px 16px; font-weight: 600; }
+
+.link {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.link:hover { color: var(--text); border-color: var(--accent); }
+
+/* --- inputs --- */
+input,
+select {
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--box);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+select { cursor: pointer; }
+input:focus,
+select:focus { outline: none; border-color: var(--accent); }
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+/* --- cards / capture controls --- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.field { margin-bottom: 10px; }
+.field:last-child { margin-bottom: 0; }
+.field > label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field-row { display: flex; gap: 10px; }
+.field-row .field { flex: 1; min-width: 0; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status { color: var(--muted); font-size: 12px; }
+
+.cost {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+  min-height: 14px;
+}
+
+.error {
+  margin-top: 10px;
+  background: #3a2526;
+  border: 1px solid #6b2f2f;
+  color: #f2a7a7;
+  padding: 8px 10px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+/* --- setup box --- */
+.setup {
+  background: #262b38;
+  border: 1px solid #3f5180;
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.setup-label { font-size: 12px; color: var(--text); margin-bottom: 2px; }
+.setup-row { display: flex; gap: 8px; margin-top: 6px; }
+.setup-row input { flex: 1; }
+.hint { color: var(--muted); font-size: 11px; margin-top: 6px; }
+
+/* --- panels (transcript + summary) --- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.panel:last-child { margin-bottom: 0; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.panel-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.panel-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.panel-actions button { padding: 4px 10px; font-size: 12px; }
+
+.summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.compact-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  margin: 0;
+}
+.compact-toggle input { width: auto; margin: 0; cursor: pointer; }
+
+/* --- text boxes --- */
+.box {
+  padding: 10px;
+  background: var(--box);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+}
+.transcript { height: 160px; }
+.summary { min-height: 150px; max-height: 230px; }
+
+.box[contenteditable="true"] { cursor: text; }
+.box[contenteditable="true"]:focus { outline: none; border-color: var(--accent); }
+
+.box:empty::before { color: var(--muted); }
+.transcript:empty::before { content: "Raw text appears here as the tab plays…"; }
+.summary:empty::before { content: "Click Summarize to turn the transcript into study notes."; }
